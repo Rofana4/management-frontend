@@ -1,0 +1,59 @@
+.sidebar {
+  width: 240px; min-height: 100vh;
+  background: var(--bg2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 22px 14px; position: fixed;
+  top: 0; left: 0; bottom: 0; z-index: 100;
+}
+
+.logo { display: flex; align-items: center; gap: 12px; padding: 0 8px; margin-bottom: 6px; }
+.logoIcon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #4F7FFF 0%, #7C3AED 100%);
+  border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; color: #fff; flex-shrink: 0;
+}
+.logoName { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -.2px; }
+.logoSub  { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: .8px; }
+
+.divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+.nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+
+.navSection {
+  font-size: 10px; color: var(--text3); letter-spacing: 1px;
+  font-weight: 600; padding: 0 10px; margin-bottom: 6px;
+}
+
+.navItem {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 10px; border-radius: 10px;
+  color: var(--text2); font-size: 14px; font-weight: 400;
+  transition: all 0.18s; position: relative;
+  text-decoration: none;
+}
+.navItem:hover { background: var(--surface); color: var(--text); }
+.navItem[data-active='true'] { background: var(--surface); color: var(--text); font-weight: 500; }
+
+.activeBar {
+  position: absolute; left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 18px; border-radius: 0 4px 4px 0;
+}
+.navIcon { display: flex; align-items: center; color: var(--text3); transition: color 0.18s; }
+.navLabel { flex: 1; }
+.activeDot { width: 6px; height: 6px; border-radius: 50%; opacity: .6; }
+
+.footer {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 12px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px;
+}
+.statusDot {
+  width: 8px; height: 8px; background: var(--green);
+  border-radius: 50%; box-shadow: 0 0 8px var(--green);
+  flex-shrink: 0; animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.35} }
+.statusText { font-size: 12px; font-weight: 500; color: var(--text); }
+.statusSub  { font-size: 11px; color: var(--text3); }

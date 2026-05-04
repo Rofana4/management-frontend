@@ -1,0 +1,72 @@
+.page { padding: 32px; }
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; gap: 16px; }
+.title { font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -.5px; display: flex; align-items: center; gap: 10px; }
+.sub   { font-size: 14px; color: var(--text2); margin-top: 4px; }
+
+.liveBadge {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 8px 16px;
+  font-size: 13px; color: var(--text2); white-space: nowrap;
+}
+.liveDot {
+  width: 8px; height: 8px; background: var(--green); border-radius: 50%;
+  box-shadow: 0 0 8px var(--green); animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 14px; margin-bottom: 22px;
+}
+
+.chartsRow {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 14px; margin-bottom: 22px;
+}
+@media (max-width: 960px) { .chartsRow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .chartsRow { grid-template-columns: 1fr; } }
+
+.chartCard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 18px;
+}
+.chartHeader {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 14px;
+}
+
+.pieRow { display: flex; align-items: center; gap: 10px; }
+.legend { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.legendRow { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text2); }
+.legendDot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.legendName { flex: 1; }
+.legendVal  { font-weight: 600; color: var(--text); font-family: 'Syne', sans-serif; font-size: 13px; }
+
+.tooltip {
+  background: var(--bg2); border: 1px solid var(--border2);
+  border-radius: 8px; padding: 8px 12px;
+  font-size: 13px; color: var(--text);
+}
+
+.tableCard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 18px;
+}
+.table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.table th {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .8px; color: var(--text3); padding: 10px 14px;
+  text-align: left; border-bottom: 1px solid var(--border);
+}
+.table td {
+  padding: 12px 14px; font-size: 14px; color: var(--text2);
+  border-bottom: 1px solid rgba(255,255,255,.03);
+}
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: rgba(255,255,255,.02); }
+.bold  { color: var(--text)  !important; font-weight: 500; }
+.muted { color: var(--text3) !important; font-size: 13px !important; }
+.empty { text-align: center; color: var(--text3) !important; padding: 32px !important; }

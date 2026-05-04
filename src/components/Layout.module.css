@@ -1,0 +1,10 @@
+.layout { display: flex; min-height: 100vh; }
+.main {
+  flex: 1; margin-left: 240px; min-height: 100vh;
+  background: var(--bg); position: relative;
+}
+.main::before {
+  content: ''; position: fixed; top: -200px; right: -100px;
+  width: 600px; height: 600px; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, rgba(79,127,255,.04) 0%, transparent 70%);
+}
